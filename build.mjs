@@ -15,7 +15,13 @@ cpSync('public', 'dist', { recursive: true });
 
 // client bundle
 const client = await build({ entryPoints: ['build/app.jsx'], bundle: true, minify: true, format: 'iife', target: ['es2020'], write: false, legalComments: 'none' });
-const js = client.outputFiles[0].text;
+// every /media file gets ?v=<content hash>, so a replaced file is never served from an old cache
+const mediaHash = {};
+const ver = (txt) => txt.replace(/\/media\/([\w.-]+\.(?:webp|mp4|svg|pdf|png|jpg))(?!\?v=)/g, (m, f) => {
+  try { mediaHash[f] ??= createHash('sha256').update(readFileSync(`public/media/${f}`)).digest('hex').slice(0, 8); } catch { return m; }
+  return `/media/${f}?v=${mediaHash[f]}`;
+});
+const js = ver(client.outputFiles[0].text);
 const jsName = `app.${createHash('sha256').update(js).digest('hex').slice(0, 10)}.js`;
 writeFileSync(`dist/${jsName}`, js);
 
@@ -66,7 +72,7 @@ const html = `<!doctype html>
 </body>
 </html>
 `;
-writeFileSync('dist/index.html', html);
+writeFileSync('dist/index.html', ver(html));
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}/</loc></url></urlset>\n`);
 console.log('html', html.length, 'js', js.length, jsName, 'css', css.length);
