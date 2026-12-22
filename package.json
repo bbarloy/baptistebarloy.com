@@ -1,0 +1,19 @@
+{
+  "name": "baptistebarloy.com",
+  "version": "1.0.0",
+  "description": "Baptiste Barloy's personal site",
+  "scripts": {
+    "build": "node compile.mjs src/HiFi.dc.html && node build.mjs",
+    "preview": "npm run build && npx serve dist"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "htmlparser2": "^12.0.0",
+    "preact": "^11.3.0",
+    "preact-render-to-string": "^6.8.4"
+  },
+  "private": true,
+  "type": "module"
+}
