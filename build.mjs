@@ -56,7 +56,7 @@ const html = `<!doctype html>
 <link rel="preload" href="/fonts/host-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/media/hero.webp" as="image">
-<script>(function(){var d=document.documentElement;function f(){var w=innerWidth,h=innerHeight;if(w<=820){d.style.removeProperty('--zp');d.style.removeProperty('--zh');return}var zp=Math.min(1,w/1440),s=Math.max(.5,Math.min(1,w/1440,h/940));d.style.setProperty('--zp',zp);d.style.setProperty('--zh',s/zp)}f();addEventListener('resize',f)})()</script>
+<script>(function(){var d=document.documentElement;function f(){var w=innerWidth,h=innerHeight;if(w<=820){['--zp','--zh','--zc'].forEach(function(k){d.style.removeProperty(k)});return}var zp=Math.min(1,w/1360),s=Math.max(.5,Math.min(1,w/1360,h/940));d.style.setProperty('--zp',zp);d.style.setProperty('--zh',s/zp);d.style.setProperty('--zc',Math.max(1,.86/s))}f();addEventListener('resize',f)})()</script>
 <style>${css}</style>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
