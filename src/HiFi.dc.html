@@ -71,20 +71,20 @@ a{color:#1b1a18}a:hover{color:#47289f}
 .xp-meta{display:flex;flex-direction:column;gap:6px;text-align:right;max-width:340px}
 .xp-years{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:150px;padding-left:28px;margin-left:4px;border-left:1.5px solid rgba(27,26,24,.15)}.xp-y{font-family:'Host Grotesk',Arial,sans-serif;font-weight:600;font-size:22px;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;transition:color .3s ease}.xp-arrow{display:inline-block;margin:0 8px;color:#5f5b54;transition:translate .5s cubic-bezier(.34,1.56,.64,1),color .3s ease}
 .xp-plus{position:relative;width:44px;height:44px;border-radius:50%;background:#1b1a18;transition:rotate .55s cubic-bezier(.34,1.56,.64,1),background .3s ease}.xp-plus i{position:absolute;left:50%;top:50%;width:18px;height:2.5px;margin:-1.25px 0 0 -9px;border-radius:2px;background:#fff}.xp-plus i+i{rotate:90deg}
-.xp-body{position:relative;display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.65,0,.35,1)}
+.xp-body{position:relative;display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.65,0,.35,1)}
 .xp-clip{overflow:hidden;min-height:0}
 .xp-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;padding:14px 76px 52px 88px}
 .xp-line{margin:0;font-size:24px;line-height:1.4;max-width:30ch;opacity:0;translate:0 24px;transition:opacity .25s ease,translate .3s ease}
 .xp-pill{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:#fff;color:var(--deep);font-weight:600;font-size:17px;box-shadow:0 8px 18px rgba(40,30,10,.1);opacity:0;scale:.9;rotate:var(--r);translate:0 12px;transition:opacity .15s ease,scale .25s ease,rotate .25s ease,translate .25s ease}
 .xp-team{background:var(--deep);color:#fff}.xp-dot{width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.3)}
 .xp:hover::before,.xp:focus-within::before{clip-path:inset(0 0 0 0 round 30px);transition-delay:.1s}
-.xp:hover .xp-body,.xp:focus-within .xp-body{grid-template-rows:1fr;transition:grid-template-rows .6s cubic-bezier(.22,1,.36,1) .08s}
+.xp:hover .xp-body,.xp:focus-within .xp-body{grid-template-rows:1fr;transition:grid-template-rows .8s cubic-bezier(.22,1,.36,1) .08s}
 .xp:hover .xp-logo,.xp:focus-within .xp-logo{rotate:-4deg;scale:1.05}
 .xp:hover .xp-name,.xp:focus-within .xp-name{color:var(--deep)}
 .xp:hover .xp-y,.xp:focus-within .xp-y,.xp:hover .xp-arrow,.xp:focus-within .xp-arrow{color:var(--deep)}.xp:hover .xp-arrow,.xp:focus-within .xp-arrow{translate:4px 0}
 .xp:hover .xp-plus,.xp:focus-within .xp-plus{rotate:225deg;background:var(--deep)}
-.xp:hover .xp-line,.xp:focus-within .xp-line{opacity:1;translate:0 0;transition:opacity .45s ease .25s,translate .6s cubic-bezier(.22,1,.36,1) .25s}
-.xp:hover .xp-pill,.xp:focus-within .xp-pill{opacity:1;scale:1;rotate:var(--r);translate:0 0;transition:opacity .35s ease calc(.3s + var(--j) * 45ms),scale .55s cubic-bezier(.22,1,.36,1) calc(.3s + var(--j) * 45ms),rotate .55s cubic-bezier(.22,1,.36,1) calc(.3s + var(--j) * 45ms),translate .55s cubic-bezier(.22,1,.36,1) calc(.3s + var(--j) * 45ms)}
+.xp:hover .xp-line,.xp:focus-within .xp-line{opacity:1;translate:0 0;transition:opacity .55s ease .32s,translate .75s cubic-bezier(.22,1,.36,1) .32s}
+.xp:hover .xp-pill,.xp:focus-within .xp-pill{opacity:1;scale:1;rotate:var(--r);translate:0 0;transition:opacity .35s ease calc(.4s + var(--j) * 55ms),scale .7s cubic-bezier(.22,1,.36,1) calc(.4s + var(--j) * 55ms),rotate .7s cubic-bezier(.22,1,.36,1) calc(.4s + var(--j) * 55ms),translate .7s cubic-bezier(.22,1,.36,1) calc(.4s + var(--j) * 55ms)}
 .xp-pill:hover{animation:jellysoft .7s both}
 .xp:focus-visible .xp-head{outline:2px solid #47289f;outline-offset:6px;border-radius:20px}
 @media (prefers-reduced-motion:reduce){.xp::before,.xp-body,.xp-logo,.xp-name,.xp-plus,.xp-line,.xp-pill{transition:opacity .2s ease!important;animation:none!important}.xp-pill,.xp-line{scale:1;rotate:0deg;translate:0 0}}
@@ -251,6 +251,8 @@ a{color:#1b1a18}a:hover{color:#47289f}
 .mn.open .mn-ic i{background:#fff;box-shadow:none}.mn.open .mn-ic i:nth-child(1),.mn.open .mn-ic i:nth-child(4){left:0;top:6.75px;width:16px;height:2.5px;border-radius:2px;rotate:45deg}.mn.open .mn-ic i:nth-child(4){rotate:-45deg}.mn.open .mn-ic i:nth-child(2),.mn.open .mn-ic i:nth-child(3){left:5px;top:5px;scale:0}
 @media (prefers-reduced-motion:reduce){.mn-links,.mn-a,.mn-ic i,.mn-a::before,.mn-dot,.mn-roll span,.mn-btn{transition:none!important;animation:none!important}.mn-roll span{translate:0 0!important}}
 html{scroll-behavior:smooth}
+#skills,#experience,#toolbox,#ask{scroll-margin-top:-140px}#quote{scroll-margin-top:-110px}
+@media (max-width:820px){#skills,#experience,#toolbox,#ask,#quote{scroll-margin-top:-80px}}
 @media (min-width:821px){#app{zoom:var(--zp,1)}.hero{zoom:var(--zh,1);height:var(--hh,940px)!important}.hd-top,.dock,.hd-cta,.hd-title{zoom:var(--zc,1)}.hd-title{top:calc(404px / var(--zc,1))!important;left:calc(44px / var(--zc,1))!important}.hd-cta{bottom:calc(70px / var(--zc,1))!important;left:calc(44px / var(--zc,1))!important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (max-width:820px){
@@ -474,7 +476,7 @@ html{scroll-behavior:smooth}
   <div class="fadeup hd-cta" style="position: absolute; left: 44px; bottom: 70px; animation-delay: 1.45s; z-index: 4"><a href="#contact" class="key" style="transform: rotate(-4deg); display: inline-flex; align-items: center; gap: 10px; padding: 18px 30px 20px; border-radius: 999px; background: #1b1a18; background-image: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 55%); color: #fff; text-decoration: none; font-family: 'Host Grotesk', Arial, sans-serif; font-weight: 600; font-size: 20px; box-shadow: inset 0 2px 0 rgba(255,255,255,.35), inset 0 -5px 0 rgba(0,0,0,.4), 0 10px 22px rgba(40,30,10,.22); z-index: 4"><span style="width: 9px; height: 9px; border-radius: 999px; background: #3dd396"></span>Let's talk</a></div>
 </section>
 
-<section id="skills" ref="{{setSkills}}" class="{{skClass}}" style="position: relative; padding: 240px 44px 40px; box-sizing: border-box">
+<section id="skills" ref="{{setSkills}}" class="{{skClass}}" style="position: relative; padding: 200px 44px 40px; box-sizing: border-box">
   <h2 ref="{{setSkTitle}}" class="h2out" style="margin: 0; font-family: 'Host Grotesk', Arial, sans-serif; font-weight: 600; font-size: 168px; line-height: 0.9; letter-spacing: -0.06em">
     <sc-for list="{{ttlSkills}}" as="ln" hint-placeholder-count="2"><span style="display: block"><sc-for list="{{ln.words}}" as="w" hint-placeholder-count="2"><span class="tw"><sc-for list="{{w.chars}}" as="c" hint-placeholder-count="6"><span class="ch" style="--d: {{c.d}}">{{c.ch}}</span></sc-for></span> </sc-for></span></sc-for>
   </h2>
@@ -492,7 +494,7 @@ html{scroll-behavior:smooth}
   </div>
 </section>
 
-<section id="experience" style="position: relative; padding: 240px 44px 100px; box-sizing: border-box">
+<section id="experience" style="position: relative; padding: 200px 44px 80px; box-sizing: border-box">
   <h2 ref="{{setXp}}" class="h2out {{xpClass}}" style="margin: 0 0 110px; font-family: 'Host Grotesk', Arial, sans-serif; font-weight: 600; font-size: 112px; line-height: 0.92; letter-spacing: -0.055em"><sc-for list="{{ttlXp}}" as="ln" hint-placeholder-count="1"><span style="display: block"><sc-for list="{{ln.words}}" as="w" hint-placeholder-count="2"><span class="tw"><sc-for list="{{w.chars}}" as="c" hint-placeholder-count="6"><span class="ch" style="--d: {{c.d}}">{{c.ch}}</span></sc-for></span> </sc-for></span></sc-for></h2>
   <div class="xp-stack">
     <sc-for list="{{xps}}" as="x" hint-placeholder-count="4">
@@ -516,7 +518,7 @@ html{scroll-behavior:smooth}
   </div>
 </section>
 
-<section id="quote" ref="{{setQuote}}" class="{{qClass}}" style="position: relative; padding: 200px 44px 40px; box-sizing: border-box; --x: 0">
+<section id="quote" ref="{{setQuote}}" class="{{qClass}}" style="position: relative; padding: 170px 44px 40px; box-sizing: border-box; --x: 0">
   <blockquote class="q-box" style="margin: 0; padding: 0">
     <p class="q-text"><sc-for list="{{quoteWords}}" as="w" hint-placeholder-count="18"><span class="qw {{w.cls}}" style="--i: {{w.i}}; --hl: {{w.hl}}">{{w.t}}<sc-if value="{{w.gold}}" hint-placeholder-val="{{false}}"><span class="spk" style="--s: 0" aria-hidden="true">✦</span><span class="spk" style="--s: 1" aria-hidden="true">✦</span><span class="spk" style="--s: 2" aria-hidden="true">✦</span></sc-if></span> </sc-for></p>
     <footer class="q-by"><img class="q-av" src="/_blob/ba28dd151ea2df49d46cc37e95feea75" alt="Alexia Simete"><span class="q-who" style="flex: 1"><span style="display: block; font-family: 'Host Grotesk', Arial, sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em; color: #1b1a18">Alexia Simete</span><span style="font-size: 16px; color: #5f5b54">Former manager</span></span><a class="q-li" href="https://www.linkedin.com/in/baptiste-barloy-991621129/details/recommendations/?detailScreenTabIndex=0" target="_blank" rel="noopener">Read it on LinkedIn</a></footer>
@@ -524,7 +526,7 @@ html{scroll-behavior:smooth}
 </section>
 
 
-<section id="toolbox" ref="{{setTb}}" class="{{tbClass}}" style="position: relative; padding: 240px 44px 120px; box-sizing: border-box">
+<section id="toolbox" ref="{{setTb}}" class="{{tbClass}}" style="position: relative; padding: 200px 44px 100px; box-sizing: border-box">
   <div class="tb-head" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: 56px">
     <h2 class="h2out" style="margin: 0; font-family: 'Host Grotesk', Arial, sans-serif; font-weight: 600; font-size: 112px; line-height: 0.92; letter-spacing: -0.055em"><sc-for list="{{ttlTb}}" as="ln" hint-placeholder-count="1"><span style="display: block"><sc-for list="{{ln.words}}" as="w" hint-placeholder-count="2"><span class="tw"><sc-for list="{{w.chars}}" as="c" hint-placeholder-count="6"><span class="ch" style="--d: {{c.d}}">{{c.ch}}</span></sc-for></span> </sc-for></span></sc-for></h2>
     <div class="tb-cats" role="group" aria-label="Filter tools by category" style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; flex-wrap: nowrap">
@@ -558,7 +560,7 @@ html{scroll-behavior:smooth}
   </div>
 </section>
 
-<section id="ask" ref="{{setAsk}}" class="{{aClass}}" style="position: relative; padding: 240px 44px 180px; box-sizing: border-box">
+<section id="ask" ref="{{setAsk}}" class="{{aClass}}" style="position: relative; padding: 200px 44px 150px; box-sizing: border-box">
   <h2 class="h2out" style="margin: 0 0 64px; font-family: 'Host Grotesk', Arial, sans-serif; font-weight: 600; font-size: 112px; line-height: 0.92; letter-spacing: -0.055em"><sc-for list="{{ttlAsk}}" as="ln" hint-placeholder-count="1"><span style="display: block"><sc-for list="{{ln.words}}" as="w" hint-placeholder-count="2"><span class="tw"><sc-for list="{{w.chars}}" as="c" hint-placeholder-count="6"><span class="ch" style="--d: {{c.d}}">{{c.ch}}</span></sc-for></span> </sc-for></span></sc-for></h2>
   <div class="ask-grid" style="display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: stretch">
     <div class="chat">
