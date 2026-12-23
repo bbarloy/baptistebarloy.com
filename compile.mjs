@@ -19,11 +19,11 @@ const MEDIA = {
   '872e576777f7eae160e82a4aced62eb5': '/media/sagrada.webp',
   '978ab1c116ea53c29ef229204efaa221': '/media/hero-2.webp',
   '40080fff1a391b96fb3545d1c293f84f': '/media/me.webp',
-  'ad56e3912e6ab980e427655a4288506a': '/media/point.webp',
+  '3a70ac17dee79a3ff5c04f746222e842': '/media/point.webp',
   '1acaf9cbc8786117b389186969147190': '/media/Baptiste-Barloy-CV.pdf',
   '394f135b53971a9b59222f4e0be2be9d': '/media/hero-idle-2.mp4',
   'b5036c2d243a8baa7827a5d00ed301e3': '/media/hero-wave-2.mp4',
-  'e79db858f908349222b9408e401bb94a': '/media/point.mp4',
+  '0f0b4b918f5ec88de7f11e0040756259': '/media/point.mp4',
 };
 let src = raw.replace(/\/_blob\/([0-9a-f]{32})/g, (m, id) => {
   if (!MEDIA[id]) throw new Error('unmapped media ' + id);
