@@ -27,7 +27,7 @@ a{color:#1b1a18}a:hover{color:#47289f}
 @keyframes bob{50%{translate:0 -10px}}
 @keyframes jelly{0%{scale:1}25%{scale:1.14 .88}45%{scale:.92 1.1}65%{scale:1.05 .96}85%{scale:.99 1.01}100%{scale:1}}
 @keyframes jellysoft{0%{scale:1}30%{scale:1.03 .975}55%{scale:.985 1.02}80%{scale:1.005 .995}100%{scale:1}}
-.rise{display:inline-block;animation:rise .95s cubic-bezier(.23,1,.32,1) both}.fadeup{animation:fadeup .8s cubic-bezier(.23,1,.32,1) both}
+.rise{display:inline-block;animation:rise .95s cubic-bezier(.23,1,.32,1) both}.fadeup{animation:fadeup .8s cubic-bezier(.23,1,.32,1) backwards}
 .stamp{animation:stamp .9s cubic-bezier(.34,1.56,.64,1) 1.05s both}.stamp:hover{animation:jelly .8s both}.ring{animation:spin 26s linear infinite}.stamp:hover .ring{animation-duration:5s}
 .draw path{stroke-dashoffset:0;animation:draw .8s cubic-bezier(.23,1,.32,1) 2.9s both}.write{animation:write 1.1s cubic-bezier(.45,.05,.55,.95) 1.85s both}@keyframes write{from{clip-path:inset(-30% 100% -30% -10%)}to{clip-path:inset(-30% -15% -30% -10%)}}.note{animation:fadeup .6s cubic-bezier(.23,1,.32,1) 1.8s both}
 .exitL{animation:exitL linear both;animation-timeline:scroll(root);animation-range:0px 900px}.exitR{animation:exitR linear both;animation-timeline:scroll(root);animation-range:0px 900px}
@@ -277,12 +277,12 @@ html{scroll-behavior:smooth}
 .hd-fluent .tick-win span{height:38px!important;line-height:38px!important;padding:0 14px!important;font-size:19px!important}
 .tick{display:block;flex:1;min-width:0}
 .tick-plus{left:calc(min(210px,100vw - 156px) + 8px);top:19px;width:30px;height:30px;margin-top:-15px}
-.tick-list{position:relative;top:auto;box-sizing:border-box;width:calc(100vw - 8px);margin:0 0 0 -94px;padding:0 16px;max-height:0;overflow:hidden;transition:visibility 0s .5s,max-height .5s cubic-bezier(.65,0,.35,1),padding-top .5s cubic-bezier(.65,0,.35,1)}
-.tick:hover .tick-list,.tick:focus-within .tick-list{max-height:300px;padding-top:16px;padding-bottom:26px;transition:visibility 0s,max-height .6s cubic-bezier(.22,1,.36,1),padding-top .6s cubic-bezier(.22,1,.36,1),padding-bottom .6s cubic-bezier(.22,1,.36,1)}
+.tick-list{position:relative;top:auto;box-sizing:border-box;width:calc(100vw - 8px);margin:0 0 0 -94px;padding:0 16px;max-height:0;overflow:hidden;transition:visibility 0s .3s,max-height 0s .3s,padding 0s .3s}
+.tick:hover .tick-list,.tick:focus-within .tick-list{max-height:300px;padding-top:16px;padding-bottom:26px;transition:none}
 .hero.frz{align-content:start}
 .hero::after{content:"";position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));height:66px;border-radius:999px;background:rgba(253,252,249,.5);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 12px 32px rgba(40,30,10,.16);z-index:40;pointer-events:none}
 .hero::after,.hd-cta,.dock{transition:translate .45s cubic-bezier(.22,1,.36,1)}
-html.bar-off .hero::after,html.bar-off .hd-cta,html.bar-off .dock{translate:0 calc(100% + 40px + env(safe-area-inset-bottom))}
+html.bar-off .hero::after,html.bar-off .hd-cta,html.bar-off .dock{translate:0 calc(110px + env(safe-area-inset-bottom))}
 .hd-cta{position:fixed!important;left:22px!important;bottom:calc(22px + env(safe-area-inset-bottom))!important;z-index:41!important;margin:0}
 .hd-cta .key{padding:12px 18px 13px!important;font-size:16px!important;transform:none!important}
 .dock{position:fixed;right:22px;left:auto;top:auto;bottom:calc(23px + env(safe-area-inset-bottom));flex-direction:row;gap:4px;margin:0;z-index:41}
@@ -724,10 +724,8 @@ class Component extends DCLogic {
       clearTimeout(this.frzT);
       const unfreeze = () => { clearTimeout(this.frzT); this.frzT = setTimeout(() => { if (tick.matches(':focus-within') && !tick.classList.contains('shut')) return; hero.classList.remove('frz'); title.style.marginTop = ''; }, 650); };
       if (!this.frzHooked) { this.frzHooked = true; tick.addEventListener('focusout', () => unfreeze()); tick.addEventListener('click', () => setTimeout(() => { if (tick.classList.contains('shut')) unfreeze(); }, 0)); }
-      // one native smooth scroll to where the fully open list ends, started while it unrolls
-      const l = tick.querySelector('.tick-list'), cs = getComputedStyle(l);
-      const end = l.getBoundingClientRect().top + l.scrollHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) + 42;
-      const go = end - (window.innerHeight - 96);
+      // the list takes its full height at once, so one native smooth scroll lands exactly
+      const go = tick.querySelector('.tick-list').getBoundingClientRect().bottom - (window.innerHeight - 96);
       if (go > 4) window.scrollBy({ top: go, behavior: this.reduce && this.reduce.matches ? 'instant' : 'smooth' });
     };
     this.tickFocus = () => { this.tickHold = true; this.tickFocusAt = Date.now(); if (this.state.tickShut) this.setState({ tickShut: false }); this.tickShow(); };

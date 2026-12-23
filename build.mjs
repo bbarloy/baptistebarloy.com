@@ -62,6 +62,7 @@ const html = `<!doctype html>
 <link rel="preload" href="/fonts/host-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/media/hero-2.webp" as="image">
+<script>if('scrollRestoration' in history&&!location.hash)history.scrollRestoration='manual';</script>
 <script>(function(){var d=document.documentElement;function f(){var w=innerWidth,h=innerHeight;if(w<=820){['--zp','--zh','--zc','--hh'].forEach(function(k){d.style.removeProperty(k)});return}var zp=Math.min(1,w/1240),s=Math.max(.5,Math.min(1,w/1240,h/940));d.style.setProperty('--zp',zp);d.style.setProperty('--zh',s/zp);d.style.setProperty('--zc',Math.max(1,.94/s));d.style.setProperty('--hh',Math.max(940,Math.round(h/s))+'px')}f();addEventListener('resize',f)})()</script>
 <style>${css}</style>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
