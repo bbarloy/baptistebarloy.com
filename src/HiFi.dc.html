@@ -256,21 +256,21 @@ html{scroll-behavior:smooth}
 @media (min-width:821px){#app{zoom:var(--zp,1)}.hero{zoom:var(--zh,1);height:var(--hh,940px)!important}.hd-top,.dock,.hd-cta,.hd-title{zoom:var(--zc,1)}.hd-title{top:calc(348px / var(--zc,1))!important;left:calc(44px / var(--zc,1))!important}.hd-cta{bottom:calc(70px / var(--zc,1))!important;left:calc(44px / var(--zc,1))!important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (max-width:820px){
-.hero{height:auto!important;min-height:100svh;box-sizing:border-box;align-content:space-between;padding:18px 20px 112px!important;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"first first" "last last" "title title";align-items:center}
+.hero{--spare:max(0px, 100svh - 76.5vw - 285px);height:auto!important;min-height:100svh;box-sizing:border-box;align-content:start;padding:18px 20px 112px!important;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"first first" "last last" "title title";align-items:center}
 .hd-top{display:none!important}
 .sk-in .ch,.xp-in-view .ch,.tb-in .ch,.ft-in .ch,.a-in .ch{animation-duration:.55s;animation-delay:calc(var(--d) * .4)}
 .hd-first,.hd-title,.hd-last,.hd-cta{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important}
 .hd-first{grid-area:first;margin-top:18px}
 .hd-first h1,.hd-lastname{font-size:25vw!important}
 .hd-fan{display:none!important}
-.hd-last{grid-area:last;justify-self:end;margin-top:34vw}
+.hd-last{grid-area:last;justify-self:end;margin-top:calc(34vw + var(--spare) / 2)}
 .hd-last .drop{left:-2vw!important;top:-29.4vw!important;width:28vw!important;height:56.4vw!important}
 .hd-last .drop img,.hd-last .drop canvas,.hd-last .drop .wave{width:100%!important;height:100%!important}
 .hd-hi{left:88%!important;bottom:82%!important;padding:9px 14px 10px!important;font-size:16px!important;border-radius:18px 18px 18px 5px!important}
 .hd-last .note{left:25vw!important;top:-23vw!important;width:auto!important}
 .hd-last .note{transition:opacity .25s ease}.hd-last:has(.hd-hi.on) .note{opacity:0}
 .hd-last .note .write{font-size:0!important}.hd-last .note .write::after{content:"tap to say hi";font-size:21px}
-.hd-title{grid-area:title;margin-top:44px}
+.hd-title{grid-area:title;margin-top:calc(44px + var(--spare) / 2)}
 .hd-title>p:first-child{font-size:30px!important}
 .hd-fluent{flex-wrap:nowrap;align-items:flex-start!important;gap:10px!important;font-size:17px!important;margin-top:12px!important;line-height:38px}
 .hd-fluent .tick-win{--th:38px;width:min(210px,calc(100vw - 156px))!important;height:38px!important}
@@ -278,8 +278,8 @@ html{scroll-behavior:smooth}
 .tick{display:block;flex:1;min-width:0}
 .tick-plus{left:calc(min(210px,100vw - 156px) + 8px);top:19px;width:30px;height:30px;margin-top:-15px}
 .tick-list{position:relative;top:auto;box-sizing:border-box;width:calc(100vw - 8px);margin:0 0 0 -94px;padding:0 16px;max-height:0;overflow:hidden;transition:visibility 0s .3s,max-height 0s .3s,padding 0s .3s}
-.tick:hover .tick-list,.tick:focus-within .tick-list{max-height:300px;padding-top:16px;padding-bottom:26px;transition:none}
-.hero.frz{align-content:start}
+.tick:hover .tick-list,.tick:focus-within .tick-list{max-height:600px;padding-top:16px;padding-bottom:26px;transition:none}
+.tick:hover .tick-pill,.tick:focus-within .tick-pill{transition:opacity .25s ease calc(140ms + var(--j) * 45ms),translate .6s cubic-bezier(.34,1.4,.64,1) calc(140ms + var(--j) * 45ms),scale .6s cubic-bezier(.34,1.5,.64,1) calc(140ms + var(--j) * 45ms),rotate .6s cubic-bezier(.34,1.5,.64,1) calc(140ms + var(--j) * 45ms)}
 .hero::after{content:"";position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));height:66px;border-radius:999px;background:rgba(253,252,249,.5);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 12px 32px rgba(40,30,10,.16);z-index:40;pointer-events:none}
 .hero::after,.hd-cta,.dock{transition:translate .45s cubic-bezier(.22,1,.36,1)}
 html.bar-off .hero::after,html.bar-off .hd-cta,html.bar-off .dock{translate:0 calc(110px + env(safe-area-inset-bottom))}
@@ -715,18 +715,12 @@ class Component extends DCLogic {
     };
     this.tickLeave = () => { this.tickHold = false; if (this.state.tickShut) this.setState({ tickShut: false }); };
     // on phones, once the skills list has unrolled, scroll just enough to show all of it above the bottom bar
-    // phones: the hero stops spreading its rows (so nothing above the list moves), and the page scrolls once to show the whole list
+    // phones: opening the list brings the top of the screen just above "Digital marketing lead"
     this.tickShow = () => {
       if (!window.matchMedia || !window.matchMedia('(max-width: 820px)').matches) return;
-      const hero = document.querySelector('.hero'), title = document.querySelector('.hd-title'), tick = document.querySelector('.tick');
-      if (!hero || !title || !tick) return;
-      if (!hero.classList.contains('frz')) { const before = title.getBoundingClientRect().top; hero.classList.add('frz'); title.style.marginTop = ''; const after = title.getBoundingClientRect().top; title.style.marginTop = (parseFloat(getComputedStyle(title).marginTop) + before - after) + 'px'; }
-      clearTimeout(this.frzT);
-      const unfreeze = () => { clearTimeout(this.frzT); this.frzT = setTimeout(() => { if (tick.matches(':focus-within') && !tick.classList.contains('shut')) return; hero.classList.remove('frz'); title.style.marginTop = ''; }, 650); };
-      if (!this.frzHooked) { this.frzHooked = true; tick.addEventListener('focusout', () => unfreeze()); tick.addEventListener('click', () => setTimeout(() => { if (tick.classList.contains('shut')) unfreeze(); }, 0)); }
-      // the list takes its full height at once, so one native smooth scroll lands exactly
-      const go = tick.querySelector('.tick-list').getBoundingClientRect().bottom - (window.innerHeight - 96);
-      if (go > 4) window.scrollBy({ top: go, behavior: this.reduce && this.reduce.matches ? 'instant' : 'smooth' });
+      const title = document.querySelector('.hd-title'); if (!title) return;
+      const go = title.getBoundingClientRect().top - 20;
+      if (Math.abs(go) > 4) window.scrollBy({ top: go, behavior: this.reduce && this.reduce.matches ? 'instant' : 'smooth' });
     };
     this.tickFocus = () => { this.tickHold = true; this.tickFocusAt = Date.now(); if (this.state.tickShut) this.setState({ tickShut: false }); this.tickShow(); };
     this.tickTap = e => {
