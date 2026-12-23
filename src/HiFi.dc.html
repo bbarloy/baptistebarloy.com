@@ -214,7 +214,7 @@ a{color:#1b1a18}a:hover{color:#47289f}
 .ft-pin{position:absolute;right:170px;top:30px;padding:10px 16px;border-radius:999px;background:#fff;color:#1b1a18;font-weight:500;font-size:15px;white-space:nowrap;rotate:-6deg;box-shadow:inset 0 -3px 0 rgba(27,26,24,.08),0 10px 22px rgba(0,0,0,.3);opacity:0;scale:.5;transition:opacity .2s ease,scale .2s ease}
 .ft-in .ft-pin{opacity:1;scale:1;transition:opacity .3s ease 2.1s,scale .7s cubic-bezier(.34,1.8,.64,1) 2.1s;animation:bob 5s ease-in-out 3s infinite}
 @media (prefers-reduced-motion:reduce){.ft-sag,.ft-pin{opacity:1!important;translate:0 0!important;scale:1!important;animation:none!important;transition:none!important}}
-.dock{position:absolute;right:44px;top:110px;z-index:13;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.dock{position:absolute;right:44px;top:128px;z-index:13;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .dk{position:relative;display:flex;align-items:center;justify-content:flex-end}
 .dk-btn{position:relative;z-index:2;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 -4px 0 rgba(27,26,24,.08),inset 0 2px 0 rgba(255,255,255,.9),0 8px 18px rgba(40,30,10,.12);transition:scale .4s cubic-bezier(.34,1.56,.64,1)}
 .dk-btn svg{width:22px;height:22px}
@@ -253,14 +253,14 @@ a{color:#1b1a18}a:hover{color:#47289f}
 html{scroll-behavior:smooth}
 #skills,#experience,#toolbox,#ask{scroll-margin-top:-140px}#quote{scroll-margin-top:-110px}
 @media (max-width:820px){#skills,#experience,#toolbox,#ask,#quote{scroll-margin-top:-80px}}
-@media (min-width:821px){#app{zoom:var(--zp,1)}.hero{zoom:var(--zh,1);height:var(--hh,940px)!important}.hd-top,.dock,.hd-cta,.hd-title{zoom:var(--zc,1)}.hd-title{top:calc(330px / var(--zc,1))!important;left:calc(44px / var(--zc,1))!important}.hd-cta{bottom:calc(70px / var(--zc,1))!important;left:calc(44px / var(--zc,1))!important}}
+@media (min-width:821px){#app{zoom:var(--zp,1)}.hero{zoom:var(--zh,1);height:var(--hh,940px)!important}.hd-top,.dock,.hd-cta,.hd-title{zoom:var(--zc,1)}.hd-title{top:calc(348px / var(--zc,1))!important;left:calc(44px / var(--zc,1))!important}.hd-cta{bottom:calc(70px / var(--zc,1))!important;left:calc(44px / var(--zc,1))!important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (max-width:820px){
 .hero{height:auto!important;min-height:100svh;box-sizing:border-box;align-content:space-between;padding:18px 20px 112px!important;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"first first" "last last" "title title";align-items:center}
 .hd-top{display:none!important}
 .sk-in .ch,.xp-in-view .ch,.tb-in .ch,.ft-in .ch,.a-in .ch{animation-duration:.55s;animation-delay:calc(var(--d) * .4)}
 .hd-first,.hd-title,.hd-last,.hd-cta{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important}
-.hd-first{grid-area:first;margin-top:6px}
+.hd-first{grid-area:first;margin-top:18px}
 .hd-first h1,.hd-lastname{font-size:25vw!important}
 .hd-fan{display:none!important}
 .hd-last{grid-area:last;justify-self:end;margin-top:34vw}
@@ -393,7 +393,7 @@ html.bar-off .hero::after,html.bar-off .hd-cta,html.bar-off .dock{translate:0 ca
 </helmet>
 <div style="font-family: 'Instrument Sans', Arial, sans-serif; color: #1b1a18; background: #fdfcf9; overflow: hidden">
 
-<section class="hero" style="position: relative; height: 940px; padding: 28px 44px; box-sizing: border-box">
+<section class="hero" style="position: relative; height: 940px; padding: 46px 44px 28px; box-sizing: border-box">
   <div class="fadeup hd-top" style="display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 12">
     <span style="display: flex; align-items: center; gap: 14px"></span>
     <nav class="mn {{mnCls}}" aria-label="Sections">
@@ -424,7 +424,7 @@ html.bar-off .hero::after,html.bar-off .hd-cta,html.bar-off .dock{translate:0 ca
   </div>
 
 
-  <div class="exitL hd-first" style="position: absolute; left: 36px; top: 13px; z-index: 1">
+  <div class="exitL hd-first" style="position: absolute; left: 36px; top: 31px; z-index: 1">
     <div style="translate: {{p1}}; transition: translate .7s cubic-bezier(.23,1,.32,1)">
       <h1 aria-label="Baptiste Barloy" style="margin: 0; overflow: hidden; padding: 0.06em 0.1em 0.18em 0.04em; margin: -0.06em -0.1em -0.18em -0.04em; font-family: 'Host Grotesk', Arial, sans-serif; font-weight: 600; font-size: 280px; line-height: 0.85; letter-spacing: -0.06em; white-space: nowrap"><sc-for list="{{first}}" as="l" hint-placeholder-count="8"><span class="rise" aria-hidden="true" style="animation-delay: {{l.d}}">{{l.ch}}</span></sc-for></h1>
     </div>
@@ -725,7 +725,7 @@ class Component extends DCLogic {
       const unfreeze = () => { clearTimeout(this.frzT); this.frzT = setTimeout(() => { if (tick.matches(':focus-within') && !tick.classList.contains('shut')) return; hero.classList.remove('frz'); title.style.marginTop = ''; }, 650); };
       if (!this.frzHooked) { this.frzHooked = true; tick.addEventListener('focusout', () => unfreeze()); tick.addEventListener('click', () => setTimeout(() => { if (tick.classList.contains('shut')) unfreeze(); }, 0)); }
       cancelAnimationFrame(this.tickShowR); const t0 = performance.now();
-      const follow = () => { const l = tick.querySelector('.tick-list'); if (!l || !tick.matches(':focus-within')) return; const go = l.getBoundingClientRect().bottom - (window.innerHeight - 96); if (go > 0.5) window.scrollBy(0, go); if (performance.now() - t0 < 900) this.tickShowR = requestAnimationFrame(follow); };
+      const follow = () => { const l = tick.querySelector('.tick-list'); if (!l || !tick.matches(':focus-within')) return; const go = l.getBoundingClientRect().bottom - (window.innerHeight - 96); if (go > 0.5) window.scrollBy({ top: go, behavior: 'instant' }); if (performance.now() - t0 < 900) this.tickShowR = requestAnimationFrame(follow); };
       this.tickShowR = requestAnimationFrame(follow);
     };
     this.tickFocus = () => { this.tickHold = true; this.tickFocusAt = Date.now(); if (this.state.tickShut) this.setState({ tickShut: false }); this.tickShow(); };
