@@ -256,7 +256,7 @@ html{scroll-behavior:smooth}
 @media (min-width:821px){#app{zoom:var(--zp,1)}.hero{zoom:var(--zh,1);height:var(--hh,940px)!important}.hd-top,.dock,.hd-cta,.hd-title{zoom:var(--zc,1)}.hd-title{top:calc(404px / var(--zc,1))!important;left:calc(44px / var(--zc,1))!important}.hd-cta{bottom:calc(70px / var(--zc,1))!important;left:calc(44px / var(--zc,1))!important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (max-width:820px){
-.hero{height:auto!important;padding:18px 20px 44px!important;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"first first" "last last" "title title";align-items:center}
+.hero{height:auto!important;min-height:100svh;box-sizing:border-box;align-content:space-between;padding:18px 20px 112px!important;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"first first" "last last" "title title";align-items:center}
 .hd-top{display:none!important}
 .sk-in .ch,.xp-in-view .ch,.tb-in .ch,.ft-in .ch,.a-in .ch{animation-duration:.55s;animation-delay:calc(var(--d) * .4)}
 .hd-first,.hd-title,.hd-last,.hd-cta{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important}
@@ -670,12 +670,19 @@ class Component extends DCLogic {
     this.leaveLever = e => { const el = e && e.currentTarget; if (el) { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); } clearInterval(this.emit); this.emit = 0; this.lvEl = null; this.setState({ lever: -1 }); };
     this.enterLever = LEVERS.map((_, i) => e => {
       const el = e.currentTarget; this.lvEl = el; this.lvI = i;
-      if (e.type === 'focus') { const r = el.getBoundingClientRect(); this.mx = r.width / 2; this.my = r.height / 2; } else this.track(e);
+      const touch = window.matchMedia && window.matchMedia('(hover: none)').matches;
+      if (e.type === 'focus' || e.type === 'focusin' || touch || typeof e.clientX !== 'number') { const r = el.getBoundingClientRect(); this.mx = r.width / 2; this.my = r.height / 2; } else this.track(e);
+      if (touch && !el.dataset.hold) {
+        el.dataset.hold = '1';
+        // on touch, logos leave from the middle; a long press makes them leave from the finger
+        el.addEventListener('pointerdown', ev => { clearTimeout(this.holdT); const r = el.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top; this.holdT = setTimeout(() => { if (this.lvEl === el) { this.mx = x; this.my = y; } }, 350); });
+        ['pointerup', 'pointercancel'].forEach(k => el.addEventListener(k, () => { clearTimeout(this.holdT); const r = el.getBoundingClientRect(); if (this.lvEl === el) { this.mx = r.width / 2; this.my = r.height / 2; } }));
+      }
       this.setState({ lever: i });
       clearInterval(this.emit);
       if (!(this.reduce && this.reduce.matches)) this.emit = setInterval(() => this.spawn(), 140);
     });
-    this.moveLever = LEVERS.map(() => e => this.track(e));
+    this.moveLever = LEVERS.map(() => e => { if (window.matchMedia && window.matchMedia('(hover: none)').matches) return; this.track(e); });
     this.setPic = el => { this.pic = el; };
     this.setCanvas = el => { this.canvas = el; };
     this.setBubble = el => { this.bubble = el; };
@@ -698,14 +705,16 @@ class Component extends DCLogic {
       if (!el || !window.matchMedia || !window.matchMedia('(max-width: 820px)').matches) return;
       const pre = this.xpPre; this.xpPre = null;
       if (pre && pre.el === el) window.scrollBy({ top: el.getBoundingClientRect().top - pre.top, behavior: 'instant' });
-      const go = el.getBoundingClientRect().top - 16;
+      const go = el.getBoundingClientRect().top - 72;
       if (Math.abs(go) > 2) window.scrollBy({ top: go, behavior: this.reduce && this.reduce.matches ? 'instant' : 'smooth' });
     };
     this.tickLeave = () => { this.tickHold = false; if (this.state.tickShut) this.setState({ tickShut: false }); };
-    this.tickFocus = () => { this.tickHold = true; this.tickFocusAt = Date.now(); if (this.state.tickShut) this.setState({ tickShut: false }); };
+    // on phones, once the skills list has unrolled, scroll just enough to show all of it above the bottom bar
+    this.tickShow = () => { if (!window.matchMedia || !window.matchMedia('(max-width: 820px)').matches) return; clearTimeout(this.tickShowT); this.tickShowT = setTimeout(() => { const l = document.querySelector('.tick-list'); if (!l || !l.closest('.tick').matches(':focus-within')) return; const go = l.getBoundingClientRect().bottom - (window.innerHeight - 96); if (go > 4) window.scrollBy({ top: go, behavior: this.reduce && this.reduce.matches ? 'instant' : 'smooth' }); }, 380); };
+    this.tickFocus = () => { this.tickHold = true; this.tickFocusAt = Date.now(); if (this.state.tickShut) this.setState({ tickShut: false }); this.tickShow(); };
     this.tickTap = e => {
       const onPlus = e.target && e.target.closest && e.target.closest('.tick-plus');
-      if (this.state.tickShut) { this.tickFocusAt = Date.now(); this.setState({ tickShut: false }); return; }
+      if (this.state.tickShut) { this.tickFocusAt = Date.now(); this.setState({ tickShut: false }); this.tickShow(); return; }
       if (onPlus && Date.now() - (this.tickFocusAt || 0) > 350) { this.setState({ tickShut: true }); const a = document.activeElement; if (a && a.blur) a.blur(); }
     };
   }
