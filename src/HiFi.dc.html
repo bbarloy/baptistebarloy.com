@@ -715,7 +715,7 @@ class Component extends DCLogic {
     };
     this.tickLeave = () => { this.tickHold = false; if (this.state.tickShut) this.setState({ tickShut: false }); };
     // on phones, once the skills list has unrolled, scroll just enough to show all of it above the bottom bar
-    // phones: the hero stops spreading its rows (so nothing above the list moves), and the page follows the list as it unrolls, in one motion
+    // phones: the hero stops spreading its rows (so nothing above the list moves), and the page scrolls once to show the whole list
     this.tickShow = () => {
       if (!window.matchMedia || !window.matchMedia('(max-width: 820px)').matches) return;
       const hero = document.querySelector('.hero'), title = document.querySelector('.hd-title'), tick = document.querySelector('.tick');
@@ -724,9 +724,11 @@ class Component extends DCLogic {
       clearTimeout(this.frzT);
       const unfreeze = () => { clearTimeout(this.frzT); this.frzT = setTimeout(() => { if (tick.matches(':focus-within') && !tick.classList.contains('shut')) return; hero.classList.remove('frz'); title.style.marginTop = ''; }, 650); };
       if (!this.frzHooked) { this.frzHooked = true; tick.addEventListener('focusout', () => unfreeze()); tick.addEventListener('click', () => setTimeout(() => { if (tick.classList.contains('shut')) unfreeze(); }, 0)); }
-      cancelAnimationFrame(this.tickShowR); const t0 = performance.now();
-      const follow = () => { const l = tick.querySelector('.tick-list'); if (!l || !tick.matches(':focus-within')) return; const go = l.getBoundingClientRect().bottom - (window.innerHeight - 96); if (go > 0.5) window.scrollBy({ top: go, behavior: 'instant' }); if (performance.now() - t0 < 900) this.tickShowR = requestAnimationFrame(follow); };
-      this.tickShowR = requestAnimationFrame(follow);
+      // one native smooth scroll to where the fully open list ends, started while it unrolls
+      const l = tick.querySelector('.tick-list'), cs = getComputedStyle(l);
+      const end = l.getBoundingClientRect().top + l.scrollHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) + 42;
+      const go = end - (window.innerHeight - 96);
+      if (go > 4) window.scrollBy({ top: go, behavior: this.reduce && this.reduce.matches ? 'instant' : 'smooth' });
     };
     this.tickFocus = () => { this.tickHold = true; this.tickFocusAt = Date.now(); if (this.state.tickShut) this.setState({ tickShut: false }); this.tickShow(); };
     this.tickTap = e => {
@@ -742,7 +744,7 @@ class Component extends DCLogic {
     document.addEventListener('visibilitychange', this.wake);
     document.addEventListener('keydown', this.tbKeys);
     this.barY = window.scrollY;
-    this.barScroll = () => { if (this.barRaf) return; this.barRaf = requestAnimationFrame(() => { this.barRaf = 0; const y = window.scrollY, dy = y - this.barY; if (Math.abs(dy) < 6) return; this.barY = y; const vh = window.innerHeight, ft = this.ftEl ? this.ftEl.getBoundingClientRect().top : 1e9; const hide = ft < vh - 40 ? true : y < vh * 0.6 ? false : dy > 0; document.documentElement.classList.toggle('bar-off', hide); }); };
+    this.barScroll = () => { if (this.barRaf) return; this.barRaf = requestAnimationFrame(() => { this.barRaf = 0; const y = window.scrollY, dy = y - this.barY; if (Math.abs(dy) < 6) return; this.barY = y; const vh = window.innerHeight, ft = this.ftEl ? this.ftEl.getBoundingClientRect().top : 1e9; const hide = ft < vh - 40 ? true : y < 40 ? false : dy > 0; document.documentElement.classList.toggle('bar-off', hide); }); };
     window.addEventListener('scroll', this.barScroll, { passive: true });
     window.addEventListener('scroll', this.qScroll, { passive: true }); window.addEventListener('resize', this.qScroll); this.qScroll();
     this.urls = [];
