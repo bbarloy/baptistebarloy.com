@@ -285,6 +285,7 @@ html{scroll-behavior:smooth}
 html.bar-off .hero::after,html.bar-off .hd-cta,html.bar-off .dock{translate:0 calc(110px + env(safe-area-inset-bottom))}
 .hd-cta{position:fixed!important;left:22px!important;bottom:calc(22px + env(safe-area-inset-bottom))!important;z-index:41!important;margin:0}
 .hd-cta .key{padding:12px 18px 13px!important;font-size:16px!important;transform:none!important}
+@media (max-width:359px){.hd-cta{left:18px!important}.hd-cta .key{padding:11px 13px 12px!important;font-size:15px!important}.dock{right:18px;gap:2px}.dock .dk-btn{width:38px;height:38px}}
 .dock{position:fixed;right:22px;left:auto;top:auto;bottom:calc(23px + env(safe-area-inset-bottom));flex-direction:row;gap:4px;margin:0;z-index:41}
 .dk{position:static}
 .dk-btn{width:42px;height:42px;background:rgba(255,255,255,.85)}.dk-btn svg{width:20px;height:20px}
@@ -867,8 +868,12 @@ class Component extends DCLogic {
     const gl = this.gl, ok = v => v && v.readyState >= 2;
     if (!gl || !ok(this.srcA) || !this.srcA.videoWidth || this.srcA.currentTime <= 0) return;
     const up = (i, v) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, this.tex[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v); };
+    // redraw only when a frame changed or a cross-fade is running
+    const b = ok(this.srcB), t = this.srcA.currentTime, tb = b ? this.srcB.currentTime : -1;
+    if (!f && t === this.lastT && tb === this.lastTB) return;
+    this.lastT = t; this.lastTB = tb;
     up(0, this.srcA);
-    const b = ok(this.srcB); if (b) up(1, this.srcB);
+    if (b) up(1, this.srcB);
     gl.uniform1f(this.uM, b ? this.mix : 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     if (this.pic && this.pic.style.opacity !== '0') this.pic.style.opacity = '0';
   }
