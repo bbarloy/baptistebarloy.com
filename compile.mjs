@@ -17,12 +17,12 @@ const MEDIA = {
   'e2f7e9c0081c5c06f7954f886d962c6b': '/media/screamingfrog.webp',
   'ba28dd151ea2df49d46cc37e95feea75': '/media/alexia.webp',
   '872e576777f7eae160e82a4aced62eb5': '/media/sagrada.webp',
-  'c33d5aa06cf3bb50924fad76a4e2c3b1': '/media/hero.webp',
+  '978ab1c116ea53c29ef229204efaa221': '/media/hero-2.webp',
   '40080fff1a391b96fb3545d1c293f84f': '/media/me.webp',
   'ad56e3912e6ab980e427655a4288506a': '/media/point.webp',
   '1acaf9cbc8786117b389186969147190': '/media/Baptiste-Barloy-CV.pdf',
-  '0432e879d01a1c7a5fef6cdf421bf7f5': '/media/hero-idle.mp4',
-  'fe0a77f5ace9fba0b34d8c52228d1379': '/media/hero-wave.mp4',
+  '394f135b53971a9b59222f4e0be2be9d': '/media/hero-idle-2.mp4',
+  'b5036c2d243a8baa7827a5d00ed301e3': '/media/hero-wave-2.mp4',
   'e79db858f908349222b9408e401bb94a': '/media/point.mp4',
 };
 let src = raw.replace(/\/_blob\/([0-9a-f]{32})/g, (m, id) => {

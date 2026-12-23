@@ -459,11 +459,11 @@ html{scroll-behavior:smooth}
     <div style="position: relative; translate: {{p2}}; transition: translate .7s cubic-bezier(.23,1,.32,1)">
       <div class="hd-lastname" aria-hidden="true" style="overflow: hidden; padding: 0.06em 0.1em 0.18em 0.04em; margin: -0.06em -0.1em -0.18em -0.04em; font-family: 'Host Grotesk', Arial, sans-serif; font-weight: 600; font-size: 280px; line-height: 0.85; letter-spacing: -0.06em; white-space: nowrap"><sc-for list="{{last}}" as="l" hint-placeholder-count="6"><span class="rise" style="animation-delay: {{l.d}}">{{l.ch}}</span></sc-for></div>
       <div class="drop" style="position: absolute; left: -14px; top: -200px; width: 196px; height: 395px; z-index: 3; line-height: 1; letter-spacing: 0">
-      <img ref="{{setPic}}" src="/_blob/c33d5aa06cf3bb50924fad76a4e2c3b1" alt="Baptiste as a clay figure, sitting on the B of his name" style="position: absolute; left: 0; top: 0; width: 196px; height: 395px; pointer-events: none">
+      <img ref="{{setPic}}" src="/_blob/978ab1c116ea53c29ef229204efaa221" alt="Baptiste as a clay figure, sitting on the B of his name" style="position: absolute; left: 0; top: 0; width: 196px; height: 395px; pointer-events: none">
       <canvas ref="{{setCanvas}}" width="392" height="790" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 196px; height: 395px; pointer-events: none"></canvas>
       <button type="button" class="wave" onClick="{{wave}}" aria-label="Say hi to Baptiste" style="position: absolute; left: 0; top: 0; width: 196px; height: 395px; padding: 0; border: 0; border-radius: 80px 80px 12px 12px; background: transparent; cursor: pointer"></button>
       <span ref="{{setBubble}}" class="hd-hi {{hiClass}}" aria-hidden="true" style="position: absolute; left: 178px; bottom: 340px; padding: 13px 22px 15px; border-radius: 28px 28px 28px 7px; background: #ffffff; color: #1b1a18; font-size: 24px; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; pointer-events: none; box-shadow: 0 2px 4px rgba(40,30,10,.07), 0 14px 34px rgba(40,30,10,.13)">Hi, I’m Baptiste</span>
-      <span role="status" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">{{said}}</span>
+      <span ref="{{setSaid}}" role="status" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)"></span>
     </div>
       <div class="note" aria-hidden="true" style="position: absolute; left: 176px; top: -112px; width: 200px; pointer-events: none">
         <p class="write" style="margin: 0; font-family: 'Nanum Pen Script', cursive; font-weight: 400; font-size: 30px; line-height: 1; color: #1b1a18; rotate: -7deg; width: max-content">click to say hi</p>
@@ -633,7 +633,7 @@ const STACK = { 'Websites': ['Webflow', 'Storyblok', 'Figma', 'GitHub'], 'SEO / 
 const rnd = n => { const x = Math.sin(n * 91.7 + 13.3) * 43758.5453; return x - Math.floor(x); };
 const LEVERS = WORDS.map((w, i) => ({ name: w[0], bg: w[1], fg: w[2], i, tools: STACK[w[0]] }));
 const MENU = [['About', '#skills', '#ece5ff', '#47289f'], ['Experience', '#experience', '#fdf8c8', '#635300'], ['Toolbox', '#toolbox', '#d9f6e7', '#0a6340'], ['Ask me', '#ask', '#dcf3fe', '#085678'], ['Contact', '#contact', '#ffe4f5', '#951064']];
-const AVATAR = { idle: '/_blob/0432e879d01a1c7a5fef6cdf421bf7f5', wave: '/_blob/fe0a77f5ace9fba0b34d8c52228d1379' };
+const AVATAR = { idle: '/_blob/394f135b53971a9b59222f4e0be2be9d', wave: '/_blob/b5036c2d243a8baa7827a5d00ed301e3' };
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -687,6 +687,7 @@ class Component extends DCLogic {
     this.setPic = el => { this.pic = el; };
     this.setCanvas = el => { this.canvas = el; };
     this.setBubble = el => { this.bubble = el; };
+    this.setSaid = el => { this.saidEl = el; };
     this.wave = () => this.startWave();
     this.wake = () => this.updatePlayback();
     this.tickOn = () => { this.tickHold = true; };
@@ -772,7 +773,7 @@ class Component extends DCLogic {
     const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; };
     const pr = gl.createProgram();
     gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
-    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec2 v;uniform sampler2D a,b;uniform float m;vec4 px(sampler2D t){vec3 c=texture2D(t,vec2(v.x,v.y*.5)).rgb;float al=texture2D(t,vec2(v.x,.5+v.y*.5)).g;al=smoothstep(.03,.6,al);return vec4(c*al,al);}void main(){gl_FragColor=mix(px(a),px(b),m);}'));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec2 v;uniform sampler2D a,b;uniform float m;vec4 px(sampler2D t){vec3 c=texture2D(t,vec2(v.x,v.y*.5)).rgb;float al=texture2D(t,vec2(v.x,.5+v.y*.5)).g;al=smoothstep(.03,.6,al);return vec4(c*al,al);}void main(){gl_FragColor=mix(px(a),px(b),m*(1.-smoothstep(.6,.65,v.y)));}'));
     gl.linkProgram(pr);
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false;
     gl.useProgram(pr);
@@ -815,44 +816,47 @@ class Component extends DCLogic {
     const run = this.visible && !document.hidden && !this.reduce.matches;
     if (!run) { [this.idleV, this.waveV].forEach(v => v && v.pause()); cancelAnimationFrame(this.raf); this.raf = 0; return; }
     this.loadAll();
-    const v = this.mode === 'wave' ? this.waveV : this.idleV;
+    const v = this.idleV;
     if (!v) return;
+    if (this.mode === 'wave') this.waveV.play().catch(() => {});
     v.play().then(() => { if (this.mode === 'still') { this.srcA = this.idleV; this.mode = 'idle'; } }).catch(() => {});
     if (!this.raf) this.tick();
   }
+  // Straight to the DOM: a setState here re-renders the whole page in the middle of the wave.
   say(on) {
-    if (this.state.hi !== on) this.setState({ hi: on, said: on && this.bubble ? this.bubble.textContent : '' });
+    if (this.hiOn === on) return;
+    this.hiOn = on;
+    if (this.bubble) this.bubble.classList.toggle('on', on);
+    if (this.saidEl) this.saidEl.textContent = on && this.bubble ? this.bubble.textContent : '';
   }
   sayOnly() { this.say(true); clearTimeout(this.hiTimer); this.hiTimer = setTimeout(() => this.say(false), 2600); }
   startWave() {
     if (this.mode === 'wave') return;
     if (!this.gl || !this.waveV || this.mode !== 'idle' || this.reduce.matches) { this.sayOnly(); return; }
-    const w = this.waveV; this.mode = 'wave'; w.currentTime = 0;
+    const w = this.waveV; this.mode = 'wave'; this.leaving = false; w.currentTime = 0;
     w.play().then(() => {
-      const go = () => { this.srcB = w; this.fade = { t0: performance.now(), ms: 160, done: () => { this.srcA = w; this.idleV.pause(); } }; };
+      const go = () => { this.srcB = w; this.fade = { t0: performance.now(), ms: 220, from: 0, to: 1 }; };
       if (w.requestVideoFrameCallback) w.requestVideoFrameCallback(go); else go();
     }).catch(() => { this.mode = 'idle'; this.sayOnly(); });
   }
   endWave() {
-    const i = this.idleV; i.currentTime = 0;
-    i.play().catch(() => {}).finally(() => { this.srcB = i; this.fade = { t0: performance.now(), ms: 120, done: () => { this.srcA = i; this.mode = 'idle'; } }; });
+    if (this.leaving || this.mode !== 'wave') return;
+    this.leaving = true;
+    this.fade = { t0: performance.now(), ms: 280, from: this.mix, to: 0, done: () => { this.srcB = null; this.waveV.pause(); this.mode = 'idle'; } };
   }
   tick() {
     this.raf = requestAnimationFrame(() => this.tick());
-    if (this.mode === 'wave') { const t = this.waveV.currentTime; this.say(t > 0.35 && t < 2.75); }
+    if (this.mode === 'wave') { const t = this.waveV.currentTime; this.say(t > 0.35 && t < 2.75); if (t > this.waveV.duration - 0.32) this.endWave(); }
     const f = this.fade;
     if (f) {
-      const k = Math.min(1, (performance.now() - f.t0) / f.ms); this.mix = k * k * (3 - 2 * k);
-      if (k >= 1) { this.fade = null; f.done(); this.srcB = null; this.mix = 0; }
+      const k = Math.min(1, (performance.now() - f.t0) / f.ms); this.mix = f.from + (f.to - f.from) * k * k * (3 - 2 * k);
+      if (k >= 1) { this.fade = null; if (f.done) f.done(); }
     }
     const gl = this.gl, ok = v => v && v.readyState >= 2;
     if (!gl || !ok(this.srcA) || !this.srcA.videoWidth || this.srcA.currentTime <= 0) return;
     const up = (i, v) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, this.tex[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v); };
-    const b = ok(this.srcB), t = this.srcA.currentTime;
-    if (!f && !b && t === this.lastT) return;
-    this.lastT = t;
     up(0, this.srcA);
-    if (b) up(1, this.srcB);
+    const b = ok(this.srcB); if (b) up(1, this.srcB);
     gl.uniform1f(this.uM, b ? this.mix : 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     if (this.pic && this.pic.style.opacity !== '0') this.pic.style.opacity = '0';
   }
@@ -947,7 +951,7 @@ class Component extends DCLogic {
     ext.noteOp = lv < 0 ? 1 : 0;
     const rr = [-4, 3, -2, 5, -3, 2, -5];
     ext.xps = XP.map(x => ({ ...x, pills: x.pills.map((t, j) => ({ t, j, r: rr[j % rr.length] + 'deg' })), teamJ: x.pills.length }));
-    return { ...ext, keys, cats, tbOver: this.tbOver, prevCat: this.tbPrev, nextCat: this.tbNext, wave: this.wave, setPic: this.setPic, setCanvas: this.setCanvas, setBubble: this.setBubble, hiClass: this.state.hi ? 'hi on' : 'hi', said: this.state.said };
+    return { ...ext, keys, cats, tbOver: this.tbOver, prevCat: this.tbPrev, nextCat: this.tbNext, wave: this.wave, setPic: this.setPic, setCanvas: this.setCanvas, setBubble: this.setBubble, hiClass: 'hi', setSaid: this.setSaid };
   }
 }
 </script>
